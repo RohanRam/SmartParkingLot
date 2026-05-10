@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Report - Smart Parking System</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #64748b;
+            --accent: #3b82f6;
+            --text: #1e293b;
+            --bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f1f5f9;
+        }
+        .page {
+            background: white;
+            padding: 80px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-radius: 4px;
+            min-height: 1050px;
+            position: relative;
+        }
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 30px;
+            margin-bottom: 50px;
+        }
+        .title-box {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        h1 { color: var(--primary); margin: 0; font-size: 2.2rem; }
+        h2 { 
+            color: var(--primary); 
+            border-bottom: 2px solid var(--accent); 
+            padding-bottom: 8px;
+            margin-top: 40px; 
+            font-size: 1.6rem;
+        }
+        h3 { color: var(--accent); margin-top: 25px; }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+        }
+        .info-table td {
+            padding: 12px 20px;
+            border: 1px solid var(--border);
+        }
+        .info-table td:first-child {
+            background-color: #f8fafc;
+            font-weight: 600;
+            width: 35%;
+        }
+        .concept-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        .concept-table th, .concept-table td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: left;
+        }
+        .concept-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        pre, code {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--accent);
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .footer-note {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+        .declaration-table {
+            width: 100%;
+            margin-top: 50px;
+            border-collapse: collapse;
+        }
+        .declaration-table th, .declaration-table td {
+            border: 1px solid var(--border);
+            padding: 15px;
+            text-align: center;
+        }
+        @media print {
+            body { background: none; padding: 0; }
+            .page { box-shadow: none; margin: 0; border: none; min-height: 100vh; page-break-after: always; }
+            .title-box { -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: COVER -->
+    <div class="page">
+        <header>
+            <p style="font-weight: bold; letter-spacing: 1px;">OBJECT ORIENTED PROGRAMMING USING JAVA</p>
+            <div class="title-box">Project Based Learning Report</div>
+            <p>Academic Year: 2025-2026</p>
+        </header>
+
+        <table class="info-table">
+            <tr><td>Project Title</td><td>Smart Parking System (Slot Allocation Engine)</td></tr>
+            <tr><td>Student Name(s)</td><td>ROHAN RAM MANOHAR, SHIVANI SHIBU, ABHIJITH P</td></tr>
+            <tr><td>USN(s)</td><td>25MCAR0114, [Add USN 2], [Add USN 3]</td></tr>
+            <tr><td>Specialization</td><td>ELECTIVES</td></tr>
+            <tr><td>Semester</td><td>2nd Semester</td></tr>
+            <tr><td>Submission Date</td><td>May 05, 2026</td></tr>
+            <tr><td>Faculty Name</td><td>Dr. N. Gobi</td></tr>
+        </table>
+
+        <div style="margin-top: 100px; text-align: center;">
+            <p style="color: var(--secondary)">Department of Computer Science & Engineering</p>
+            <img src="https://via.placeholder.com/150x50?text=University+Logo" alt="University Logo" style="margin-top: 20px; filter: grayscale(1);">
+        </div>
+        <div class="footer-note">Project Report Page 1</div>
+    </div>
+
+    <!-- PAGE 2: OVERVIEW & JAVA CONCEPTS -->
+    <div class="page">
+        <h2>1. Project Overview</h2>
+        <h3>1.1 Introduction</h3>
+        <p>The <strong>Smart Parking System</strong> is an automated solution designed to optimize the management of parking spaces in modern urban environments. As the number of vehicles increases, the difficulty of finding and managing parking slots manually has grown significantly. This project provides a robust, scalable, and efficient engine for managing slot allocation and billing.</p>
+        
+        <h3>1.2 Problem Statement</h3>
+        <p>Manual parking systems suffer from inefficient slot utilization, human error in billing, and lack of real-time data for administrators. Our system addresses these by automating the entire lifecycle from vehicle entry to fee collection.</p>
+
+        <h2>2. Java Concepts Applied</h2>
+        <p>The project leverages the core principles of Java to create a maintainable and thread-safe application.</p>
+        <table class="concept-table">
+            <tr><th>Java Concept</th><th>Where Used</th><th>Brief Description</th></tr>
+            <tr><td>Encapsulation</td><td>Ticket, Slot classes</td><td>Protecting data with private fields.</td></tr>
+            <tr><td>Inheritance</td><td>Vehicle Hierarchy</td><td>Car, Bike inheriting from Vehicle.</td></tr>
+            <tr><td>Polymorphism</td><td>Pricing Logic</td><td>Dynamic fee calculation at runtime.</td></tr>
+            <tr><td>File I/O</td><td>FileManager</td><td>Persistent audit logs in text files.</td></tr>
+            <tr><td>Multithreading</td><td>Synchronized blocks</td><td>Ensuring safe concurrent access.</td></tr>
+        </table>
+        <div class="footer-note">Project Report Page 2</div>
+    </div>
+
+    <!-- PAGE 3: IMPLEMENTATION -->
+    <div class="page">
+        <h2>3. Implementation</h2>
+        <h3>3.1 Development Environment</h3>
+        <table class="concept-table">
+            <tr><th>Component</th><th>Details</th></tr>
+            <tr><td>JDK Version</td><td>JDK 20 (Oracle Java 20.0.1)</td></tr>
+            <tr><td>Build Tool</td><td>None (Standard Java Compilation)</td></tr>
+            <tr><td>Operating System</td><td>Windows 11</td></tr>
+            <tr><td>Additional Libraries/APIs</td><td>None (Standard Java Libraries only)</td></tr>
+        </table>
+        
+        <h3>3.2 Code Structure</h3>
+        <p>List of Java source files and their purpose:</p>
+        <ul style="list-style-type: '•  '; padding-left: 20px;">
+            <li>Main.java – Entry point, initializes the application and CLI menu</li>
+            <li>ParkingLot.java – Core engine that manages parking slots and allocation logic</li>
+            <li>Vehicle.java – Abstract base class defining common vehicle properties</li>
+            <li>Car.java, Bike.java, Truck.java – Concrete classes for specific vehicle types</li>
+            <li>ParkingSlot.java – Represents individual parking spaces and their occupancy state</li>
+            <li>Ticket.java – Stores session metadata, including entry/exit times and fees</li>
+            <li>PricingStrategy.java – Interface defining the contract for various billing algorithms</li>
+            <li>HourlyPricing.java – Implementation of standard hourly-based billing logic</li>
+            <li>NightPricing.java – Implementation of premium night-shift billing logic</li>
+            <li>FileManager.java – Handles persistent storage and retrieval of parking logs</li>
+            <li>ParkingServer.java – Provides a RESTful API to communicate with the web dashboard</li>
+        </ul>
+
+        <h3>3.3 Key Code Snippets</h3>
+        
+        <h4>Snippet 1: Thread-Safe Slot Allocation</h4>
+        <pre>
+public synchronized Ticket parkVehicle(Vehicle vehicle) throws Exception {
+    for (ParkingSlot slot : slots) {
+        if (!slot.isOccupied() && slot.getSupportedType() == vehicle.getType()) {
+            slot.park(vehicle);
+            Ticket ticket = new Ticket(vehicle, slot);
+            activeTickets.put(ticket.getTicketID(), ticket);
+            return ticket;
+        }
+    }
+    throw new Exception("No available slots for " + vehicle.getType());
+}
+        </pre>
+
+        <h4>Snippet 2: Strategy Pattern for Dynamic Billing</h4>
+        <pre>
+public interface PricingStrategy {
+    double calculateFee(long durationMillis);
+}
+
+// In Ticket.java
+public void calculateFee(PricingStrategy strategy) {
+    this.fee = strategy.calculateFee(exitTime - entryTime);
+}
+        </pre>
+
+        <h4>Snippet 3: Abstract Base Class (Abstraction)</h4>
+        <pre>
+public abstract class Vehicle {
+    private String licensePlate;
+    private VehicleType type;
+
+    public Vehicle(String licensePlate, VehicleType type) {
+        this.licensePlate = licensePlate;
+        this.type = type;
+    }
+
+    public abstract double getSizeMultiplier(); 
+}
+        </pre>
+        <div class="footer-note">Project Report Page 3</div>
+    </div>
+
+    <!-- PAGE 4: OUTPUT & CHALLENGES -->
+    <div class="page">
+        <h2>4. Output & Screenshots</h2>
+        <p>The system was tested using both the Command Line Interface and the Modern Web Dashboard.</p>
+        
+        <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px dashed var(--secondary); text-align: center; margin-bottom: 30px;">
+            <p><strong>[Screenshot 1: Web Dashboard]</strong></p>
+            <p style="font-size: 0.95rem; font-weight: 600; color: var(--primary);">Figure 1: Real-time Smart Parking Dashboard featuring live slot occupancy mapping and revenue tracking.</p>
+        </div>
+
+        <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px dashed var(--secondary); text-align: center; margin-bottom: 30px;">
+            <p><strong>[Screenshot 2: CLI Console]</strong></p>
+            <p style="font-size: 0.95rem; font-weight: 600; color: var(--primary);">Figure 2: CLI Console output demonstrating slot allocation and dynamic fee calculation.</p>
+        </div>
+
+        <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px dashed var(--secondary); text-align: center;">
+            <p><strong>[Screenshot 3: Log File (parking_logs.txt)]</strong></p>
+            <p style="font-size: 0.95rem; font-weight: 600; color: var(--primary);">Figure 3: Snippet of the persistent log file showing the transaction audit trail.</p>
+        </div>
+
+    <!-- PAGE 4: CHALLENGES & LEARNINGS -->
+    <div class="page">
+        <h2>5. Challenges Faced & Key Learnings</h2>
+        <h3>5.1 Challenges</h3>
+        <p>Managing state across two different interfaces (Web and CLI) required a centralized <code>ParkingLot</code> instance. We ensured consistency by using a thread-safe singleton-like approach. Additionally, implementing the <strong>Strategy Pattern</strong> for pricing was a major architectural challenge that improved our system's scalability.</p>
+
+        <h3>5.2 Key Learnings</h3>
+        <p>Implementing the Strategy Pattern taught us how to extend software behavior without modifying existing code (Open-Closed Principle). We also gained significant experience in building custom HTTP servers in Java and managing CORS for frontend-backend communication.</p>
+        
+        <h2>6. Testing & Validation</h2>
+        <p>We performed boundary testing to ensure the system handles "Lot Full" conditions correctly. Unit tests were written for the fee calculation logic to verify accuracy across different time durations. Integration tests confirmed that data remains consistent between the CLI and the Web Dashboard.</p>
+        <div class="footer-note">Project Report Page 4</div>
+    </div>
+
+    <!-- PAGE 5: CONCLUSION & REFERENCES -->
+    <div class="page">
+        <h2>7. Conclusion</h2>
+        <p>The Smart Parking System successfully bridges the gap between backend Java logic and a modern user interface. It demonstrates that complex industrial problems can be solved using clean Object-Oriented design and robust synchronization techniques. The project meets all specified requirements for slot allocation, fee calculation, and persistence.</p>
+
+        <h2>8. Future Scope</h2>
+        <ul>
+            <li>Integration with cloud databases for multi-site parking management.</li>
+            <li>License plate recognition using AI/ML models for automated entry.</li>
+            <li>Real-time notification system for users when slots become available.</li>
+        </ul>
+
+        <h2>9. References</h2>
+        <p>List all sources consulted. Use a consistent citation format (APA / IEEE).</p>
+        <ul style="list-style-type: '•  '; padding-left: 20px;">
+            <li>[1] Eric Freeman & Elisabeth Robson. (2020). Head First Design Patterns. O'Reilly Media.</li>
+            <li>[2] Oracle Corporation. (2024). Java SE Documentation. https://docs.oracle.com/en/java/</li>
+            <li>[3] MDN Web Docs. (2024). Web APIs and modern CSS layout. https://developer.mozilla.org/</li>
+        </ul>
+        <div class="footer-note">Project Report Page 5</div>
+    </div>
+
+    <!-- PAGE 6: DECLARATION -->
+    <div class="page">
+        <h2>10. Declaration</h2>
+        <p>We hereby declare that this project report is our own original work and has been completed in partial fulfilment of the requirements of the Object Oriented Programming using Java course. All sources of information and references have been duly acknowledged.</p>
+
+        <table class="declaration-table">
+            <tr>
+                <th>Student Name</th>
+                <th>Signature</th>
+                <th>Date</th>
+            </tr>
+            <tr>
+                <td>ROHAN RAM MANOHAR</td>
+                <td><br><br></td>
+                <td>May 05, 2026</td>
+            </tr>
+            <tr>
+                <td>SHIVANI SHIBU</td>
+                <td><br><br></td>
+                <td>May 05, 2026</td>
+            </tr>
+            <tr>
+                <td>ABHIJITH P</td>
+                <td><br><br></td>
+                <td>May 05, 2026</td>
+            </tr>
+        </table>
+        <div class="footer-note">Project Report Page 6</div>
+    </div>
+
+</body>
+</html>
