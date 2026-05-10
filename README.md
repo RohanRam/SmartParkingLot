@@ -159,7 +159,7 @@ Ticket ID: T-1714765921
 ## 🎨 Screenshots
 
 ### Web Dashboard
-![Dashboard Screenshot](dashboard_screenshot.png)
+![Dashboard Screenshot](dashboard.png)
 
 *Modern glassmorphism design with real-time slot monitoring*
 
